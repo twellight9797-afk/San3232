@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ကိုယ်ရေး ဘဝစီမံမှတ်တမ်း</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 14px 40px;
+      background: #f3f4f6;
+      color: #111827;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+    .sub {
+      color: #4b5563;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+    select, input, textarea, button {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+    button[type="submit"] {
+      background: #111827;
+      color: #ffffff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    button[type="submit"]:hover {
+      background: #1f2937;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      background: #e5e7eb;
+      color: #1f2937;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    .filter-btn.active {
+      background: #111827;
+      color: #ffffff;
+    }
+    .entry {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #111827;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .badge.rule {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .detail-line {
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+    .say-good {
+      color: #065f46;
+      background: #ecfdf5;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+    .say-avoid {
+      color: #991b1b;
+      background: #fef2f2;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+    .del-btn {
+      width: auto;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    .empty {
+      text-align: center;
+      color: #6b7280;
+      padding: 24px;
+      background: #fff;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ကိုယ်ရေး ဘဝစီမံမှတ်တမ်း</h1>
+  <div class="sub">အလုပ်၊ လူမှုရေး၊ အချစ်ရေး၊ မိသားစု — ဘာလုပ်ရမလဲ၊ ဘယ်အချိန်မှာလဲ၊ ဘာပြောသင့်လဲ မှတ်ထားရန်</div>
+
+  <div class="card">
+    <form id="lifeForm">
+      <div class="row">
+        <div>
+          <label for="areaInput">ကဏ္ဍ</label>
+          <select id="areaInput">
+            <option value="အလုပ်">အလုပ်</option>
+            <option value="မိသားစု">မိသားစု</option>
+            <option value="အချစ်ရေး">အချစ်ရေး</option>
+            <option value="လူမှုရေး">လူမှုရေး</option>
+          </select>
+        </div>
+        <div>
+          <label for="typeInput">အမျိုးအစား</label>
+          <select id="typeInput">
+            <option value="လုပ်ရမည့်အရာ">လုပ်ရမည့်အရာ</option>
+            <option value="မလုပ်ရမည့်အရာ">မလုပ်ရမည့်အရာ</option>
+            <option value="မှတ်တမ်း / အခြေအနေ">မှတ်တမ်း / အခြေအနေ</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="timingInput">ဘယ်အချိန်မှာ / ဘယ်လိုအခြေအနေမှာလဲ</label>
+      <input type="text" id="timingInput" placeholder="ဥပမာ - စိတ်တိုနေချိန်၊ အလုပ်ပြီးချိန်၊ အရေးကြီးဆုံးဖြတ်ချိန်" />
+
+      <label for="actionInput">ဘာလုပ်ရမလဲ / ဘာမလုပ်ရဘူးလဲ / မှတ်စု</label>
+      <textarea id="actionInput" placeholder="အသေးစိတ် မှတ်သားလိုသည်များကို ရေးပါ..." required></textarea>
+
+      <div class="row">
+        <div>
+          <label for="sayGoodInput">ပြောသင့်တဲ့ စကားလုံး</label>
+          <input type="text" id="sayGoodInput" placeholder="ဥပမာ - အခု ငါ စိတ်အေးအေးထားပြီး စဉ်းစားချင်တယ်" />
+        </div>
+        <div>
+          <label for="sayAvoidInput">ရှောင်သင့်တဲ့ စကားလုံး</label>
+          <input type="text" id="sayAvoidInput" placeholder="ဥပမာ - စိတ်လိုက်မာန်ပါ စွပ်စွဲပြောဆိုတာမျိုး" />
+        </div>
+      </div>
+
+      <button type="submit">မှတ်တမ်း သိမ်းမယ်</button>
+    </form>
+  </div>
+
+  <div class="filters" id="filterBar">
+    <button class="filter-btn active" data-area="ALL">အားလုံး</button>
+    <button class="filter-btn" data-area="အလုပ်">အလုပ်</button>
+    <button class="filter-btn" data-area="မိသားစု">မိသားစု</button>
+    <button class="filter-btn" data-area="အချစ်ရေး">အချစ်ရေး</button>
+    <button class="filter-btn" data-area="လူမှုရေး">လူမှုရေး</button>
+  </div>
+
+  <div id="entriesContainer"></div>
+
+  <script>
+    const STORAGE_KEY = 'personal_life_manager_v1';
+    const form = document.getElementById('lifeForm');
+    const container = document.getElementById('entriesContainer');
+    const filterBar = document.getElementById('filterBar');
+    let currentFilter = 'ALL';
+
+    function loadEntries() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveEntries(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const all = loadEntries();
+      const filtered = currentFilter === 'ALL'
+        ? all
+        : all.filter(item => item.area === currentFilter);
+
+      container.innerHTML = '';
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty">မှတ်တမ်း မရှိသေးပါ။ အပေါ်က form မှာ ထည့်သွင်းနိုင်ပါတယ်။</div>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'entry';
+
+        const timingHtml = item.timing
+          ? `<div class="detail-line"><strong>အချိန် / အခြေအနေ:</strong> ${escapeHtml(item.timing)}</div>`
+          : '';
+        const goodHtml = item.sayGood
+          ? `<div class="say-good"><strong>ပြောသင့်:</strong> ${escapeHtml(item.sayGood)}</div>`
+          : '';
+        const avoidHtml = item.sayAvoid
+          ? `<div class="say-avoid"><strong>ရှောင်သင့်:</strong> ${escapeHtml(item.sayAvoid)}</div>`
+          : '';
+
+        div.innerHTML = `
+          <div class="entry-top">
+            <div class="badges">
+              <span class="badge">${escapeHtml(item.area)}</span>
+              <span class="badge rule">${escapeHtml(item.type)}</span>
+            </div>
+            <button class="del-btn" data-id="${item.id}">ဖျက်မယ်</button>
+          </div>
+          ${timingHtml}
+          <div class="detail-line">${escapeHtml(item.action).replace(/\n/g, '<br>')}</div>
+          ${goodHtml}
+          ${avoidHtml}
+        `;
+
+        div.querySelector('.del-btn').addEventListener('click', () => {
+          const updated = loadEntries().filter(x => x.id !== item.id);
+          saveEntries(updated);
+          render();
+        });
+
+        container.appendChild(div);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        id: Date.now().toString(),
+        area: document.getElementById('areaInput').value,
+        type: document.getElementById('typeInput').value,
+        timing: document.getElementById('timingInput').value.trim(),
+        action: document.getElementById('actionInput').value.trim(),
+        sayGood: document.getElementById('sayGoodInput').value.trim(),
+        sayAvoid: document.getElementById('sayAvoidInput').value.trim()
+      };
+
+      const entries = loadEntries();
+      entries.unshift(entry);
+      saveEntries(entries);
+
+      document.getElementById('timingInput').value = '';
+      document.getElementById('actionInput').value = '';
+      document.getElementById('sayGoodInput').value = '';
+      document.getElementById('sayAvoidInput').value = '';
+      render();
+    });
+
+    filterBar.addEventListener('click', (e) => {
+      if (!e.target.matches('.filter-btn')) return;
+      currentFilter = e.target.dataset.area;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn === e.target);
+      });
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
